@@ -1,0 +1,43 @@
+/* Login con efectos: fondo animado, burbujas, tarjeta con entrada suave y botón con hover */
+body.login-page {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #007bff);
+    background-size: 400% 400%;
+    animation: fondo 14s ease infinite;
+    overflow: hidden;
+}
+@keyframes fondo { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+.login-card {
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    animation: entrar .8s ease both;
+    z-index: 2; position: relative;
+}
+@keyframes entrar { from {opacity: 0; transform: translateY(-40px) scale(.96);} to {opacity: 1; transform: none;} }
+
+.login-card.shake { animation: entrar .8s ease both, temblar .5s .8s; }
+@keyframes temblar { 0%,100% {transform: translateX(0);} 20%,60% {transform: translateX(-10px);} 40%,80% {transform: translateX(10px);} }
+
+.login-logo-img { width: 74px; height: 74px; border-radius: 18px; margin-bottom: 8px; box-shadow: 0 6px 14px rgba(0,0,0,.25); animation: flotar 3s ease-in-out infinite; }
+@keyframes flotar { 0%,100% {transform: translateY(0);} 50% {transform: translateY(-6px);} }
+
+.btn-login { transition: transform .2s, box-shadow .2s; font-weight: 600; }
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,123,255,.45); }
+
+.form-control:focus { box-shadow: 0 0 0 .2rem rgba(0,123,255,.25); }
+.input-group-text { transition: background .2s, color .2s; }
+.input-group:focus-within .input-group-text { background: #007bff; color: #fff; border-color: #007bff; }
+
+/* Burbujas flotantes */
+.bubbles { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; z-index: 1; }
+.bubbles li { position: absolute; bottom: -160px; display: block; width: 40px; height: 40px; background: rgba(255,255,255,.12); border-radius: 50%; animation: subir 20s linear infinite; }
+.bubbles li:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
+.bubbles li:nth-child(2) { left: 22%; animation-delay: 2s; animation-duration: 14s; }
+.bubbles li:nth-child(3) { left: 35%; width: 110px; height: 110px; animation-delay: 4s; }
+.bubbles li:nth-child(4) { left: 48%; width: 60px; height: 60px; animation-delay: 1s; animation-duration: 24s; }
+.bubbles li:nth-child(5) { left: 62%; animation-delay: 6s; }
+.bubbles li:nth-child(6) { left: 75%; width: 120px; height: 120px; animation-delay: 3s; }
+.bubbles li:nth-child(7) { left: 85%; width: 50px; height: 50px; animation-delay: 7s; animation-duration: 16s; }
+.bubbles li:nth-child(8) { left: 93%; width: 90px; height: 90px; animation-delay: 5s; }
+@keyframes subir { 0% {transform: translateY(0) rotate(0); opacity: 1;} 100% {transform: translateY(-1100px) rotate(600deg); opacity: 0;} }

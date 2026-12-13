@@ -1,0 +1,9 @@
+/* Ajustes visuales del panel */
+.brand-link .brand-image { width: 34px; height: 34px; margin-top: -3px; }
+.small-box .icon > i { transition: transform .3s; }
+.small-box:hover .icon > i { transform: scale(1.15); }
+.card { transition: box-shadow .2s; }
+.table td, .table th { vertical-align: middle; }
+.content-header h1 { font-size: 1.6rem; font-weight: 600; }
+.nav-sidebar .nav-link { transition: background .2s, padding-left .2s; }
+.nav-sidebar .nav-link:hover:not(.active) { padding-left: 1.25rem; }
